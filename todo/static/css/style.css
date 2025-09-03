@@ -1,0 +1,28 @@
+body{
+    margin:0px;
+    padding:0px;
+    
+    background: linear-gradient(45deg, #ff6a0065, #ee09786e, #8000ff68,rgba(229, 94, 231, 0.577), #00c8ff69);
+}
+.main{
+   
+    height: auto;
+    width:100%;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    
+}
+.containerr{
+    margin-top: 4vh;
+    
+    width:auto;
+    border-radius: 20px;
+    background-color: rgba(128, 128, 128, 0.74);
+    box-shadow: 10px 10px 50px 10px rgb(246, 103, 222);
+    margin-bottom:10vh;
+}
+.tb{
+    background-color: grey;
+}

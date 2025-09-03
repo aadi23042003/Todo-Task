@@ -1,0 +1,39 @@
+{% extends 'index.html' %}
+{% block user %}
+        <table class="table p-2 me-2" >
+            <tr>
+                <th>Sr.No</th>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Update Status</th>
+                <th>Action</th>
+            </tr>
+            {% for v in view %}
+            <form action="{% url 'update' %}" method="post">
+                {% csrf_token %}
+            <tr>
+                <td name="srno">{{forloop.counter}}</td>
+                <td name="title">{{v.title}}</td>
+                <td name="date">{{v.date}}</td>
+                <td >{{v.status}}</td>
+                <input type="hidden" name="todo_id" value="{{ v.srno }}">
+                <input type="hidden" name="loginn" value="{{v.login.id}}">
+                    <td><select name="status" id="st">
+                        <option value="select" selected disabled>Select</option>
+                    <option value="Incomplete">Incomplete</option>
+                    <option value="Done">Done</option>
+                </select></td>
+                <td><button type="submit" class="btn btn-success">Update</button></td>
+                
+                
+            </tr>
+            </form>
+
+            {% endfor %}
+        
+
+        </table>
+        <a href="{% url 'taskbar' %}" class="text-center btn btn-danger">Back</a>
+        <a href="{% url 'logout' %}" class="btn btn-danger" >Logout </a>
+{% endblock %}

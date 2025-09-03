@@ -1,0 +1,32 @@
+{% extends 'index.html' %}
+{% block user %}
+
+            <h3 class="text-center">Login Now</h3><br>
+            {% if messeges.success %}
+                {% for m in messages %}
+                <div class="alert alert-success" role="alert">
+                  {{m}}
+                </div>
+                {% endfor %}
+                {% else %}
+                {% for m in messages %}
+                    
+                <div class="alert alert-danger" role="alert">
+                  {{m}}
+                </div>
+                
+                {% endfor %}
+             {% endif %}
+            <form action="" method="post" class="form">
+                {% csrf_token %}
+                    <label for="name" class="form-label"><b>Enter Email :</b></label><br>
+            <input type="text" id="name" class="form-control" name="email"><br>
+            
+            <label for="pass" class="form-label" ><b>Enter Password</b></label><br>
+            <input type="password" id="pass" class="form-control" name="password"><br>
+            
+                <button type="submit" class="btn btn-danger">Login Now</button><br><br>
+                <pre style="color: white;"><b>Don't have an account ?</b> <a href="{% url 'signup' %}" class="btn btn-warning">Sign In</a></pre>
+
+            </form>
+{% endblock %}
